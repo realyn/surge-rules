@@ -7,8 +7,8 @@ IP-CIDR,208.54.0.0/16,no-resolve
 
 DOMAIN-SUFFIX,t-mobile.com
 
-# Wifi Calling
+# Wifi Calling（通过 UDP 4500 端口实现 VoWiFi）
 DOMAIN,epdg.epc.mnc240.mcc310.pub.3gppnetwork.org
-DOMAIN,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org //通过UDP 4500端口实现VoWifi
+DOMAIN,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
 DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
 DOMAIN,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org

@@ -1,45 +1,29 @@
-# openai
-DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,cdn.auth0.com
-DOMAIN,chat.openai.com.cdn.cloudflare.net
-DOMAIN-SUFFIX,challenges.cloudflare.com
-DOMAIN-SUFFIX,client-api.arkoselabs.com
-DOMAIN-SUFFIX,events.statsigapi.net
-DOMAIN-SUFFIX,featuregates.org
-DOMAIN-SUFFIX,identrust.com
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN,openaiapi-site.azureedge.net
+# OpenAI / ChatGPT 核心域名
 DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,poe.com
+DOMAIN,chat.openai.com.cdn.cloudflare.net
+DOMAIN,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaicom.imgix.net
 DOMAIN-SUFFIX,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net
-DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,stripe.com
-DOMAIN-SUFFIX,oaistatic.com
-DOMAIN-SUFFIX,oaiusercontent.com
-DOMAIN-SUFFIX,cloudflareinsights.com
-DOMAIN-SUFFIX,algolia.net
-DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,launchdarkly.com
-DOMAIN-SUFFIX,segment.io
-# chatGPT ios
-DOMAIN-KEYWORD,datadoghq
+
+# 认证 / 风控 / 特性开关
+DOMAIN-SUFFIX,cdn.auth0.com
+DOMAIN-SUFFIX,client-api.arkoselabs.com
+DOMAIN-SUFFIX,featuregates.org
 DOMAIN,api.revenuecat.com
-DOMAIN-SUFFIX,sentry.io
 DOMAIN,api.statsig.com
-DOMAIN-KEYWORD,statsig
-# live
 DOMAIN-SUFFIX,statsigapi.net
-DOMAIN-SUFFIX,cdn.oaistatic.com
+
+# ChatGPT 语音 / LiveKit
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,turn.livekit.cloud
-# DOMAIN-SUFFIX,livekit.cloud
-IP-CIDR,24.199.123.28/32
-IP-CIDR,64.23.132.171/32
-IP-ASN,20473
-# claude
-# 反欺诈/防机器操作 平台
-DOMAIN-SUFFIX,siftscience.com
-DOMAIN-KEYWORD,siftscience
+
+# IP 兜底（加 no-resolve 避免触发无谓本地 DNS 解析）
+IP-CIDR,24.199.123.28/32,no-resolve
+IP-CIDR,64.23.132.171/32,no-resolve

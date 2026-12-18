@@ -15,17 +15,11 @@ DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
 
-# 监控和遥测
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,statsigapi.net
+# 专属遥测与反欺诈（避免使用过宽关键字误伤全网或其他 AI）
 DOMAIN,browser-intake-us5-datadoghq.com
-DOMAIN-KEYWORD,datadog
-DOMAIN-KEYWORD,sift
-
-# 客服 / 第三方 widget
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN,cdn.usefathom.com
+DOMAIN-SUFFIX,sift.com
+DOMAIN-SUFFIX,siftscience.com
 
 # IP 段 / ASN 兜底
 IP-CIDR,160.79.104.0/21,no-resolve
