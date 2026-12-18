@@ -11,9 +11,10 @@ DOMAIN-SUFFIX,claude.site
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,anthropic.com.cdn.cloudflare.net
 
-# 认证 / 内容
+# 认证 / 内容 / 人机验证
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
+DOMAIN-SUFFIX,challenges.cloudflare.com
 
 # 专属遥测与反欺诈（避免使用过宽关键字误伤全网或其他 AI）
 DOMAIN,browser-intake-us5-datadoghq.com
