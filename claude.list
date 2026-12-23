@@ -1,28 +1,54 @@
-# 主域名（DOMAIN-SUFFIX 覆盖所有子域名）
+# ==============================================================================
+# Claude / Anthropic 专属分流规则（本地独立文件，同步至 realyn/surge-rules）
+# ==============================================================================
+
+# 1. Anthropic / Claude 官方核心与生态域名（均已核验 Cloudflare NS / MarkMonitor 归属）
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,clau.de
-DOMAIN-SUFFIX,claudemcpclient.com
-DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
 
-# CDN 和静态资源
+# 2. 官方 CDN / 静态资源 / 认证与博客
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,anthropic.com.cdn.cloudflare.net
-
-# 认证 / 内容 / 人机验证
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
-DOMAIN-SUFFIX,challenges.cloudflare.com
 
-# 专属遥测与反欺诈（避免使用过宽关键字误伤全网或其他 AI）
+# 3. 人机验证 / 身份核验（KYC）/ 官方客服系统
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercom-messenger.com
+
+# 4. 专属遥测与反欺诈（精准限定，避免误伤全网或其他 AI）
 DOMAIN,browser-intake-us5-datadoghq.com
-DOMAIN,cdn.usefathom.com
+DOMAIN-SUFFIX,us5.datadoghq.com
+DOMAIN-SUFFIX,usefathom.com
 DOMAIN-SUFFIX,sift.com
 DOMAIN-SUFFIX,siftscience.com
 
-# IP 段 / ASN 兜底
+# 5. Anthropic 官方专属 IP 段与 ASN 兜底（全部带 no-resolve 防本地 DNS 泄漏）
+# 注：160.79.104.0/21、153.61.208.0/20、153.61.224.0/22 均为 Anthropic, PBC 官方注册段
+# 注：34.8.0.0/16 为 Google Cloud 公共共享段，误伤过大，刻意不收录
 IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR,153.61.208.0/20,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
 IP-CIDR6,2607:6bc0::/32,no-resolve
 IP-ASN,399358,no-resolve
